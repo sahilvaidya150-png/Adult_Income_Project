@@ -1,315 +1,201 @@
-# 📊 Adult Income — Exploratory Data Analysis
+# Adult Income Analysis and Classification
 
-## 📌 Project Overview
+An end-to-end data science portfolio project using the UCI Adult Income dataset. It provides a reproducible exploratory analysis, dataset-derived visualizations, and a leakage-aware comparison of four binary classifiers.
 
-This project performs **Exploratory Data Analysis (EDA)** on the UCI Adult Income dataset to understand the factors associated with an individual's income level.
+## Project Overview
 
-The analysis focuses on demographic, educational, occupational, and work-related characteristics and explores how these variables differ between people earning **$50K or less** and those earning **above $50K** per year.
+The project explores how the supplied income category (`50K or Less` or `Above 50K`) varies with education, age, occupation, and weekly working hours. A separate classification notebook predicts the income category from the available demographic and employment features.
 
-The project includes data cleaning, transformation, statistical analysis, and visualization using Python.
+All reported statistics and model metrics below were calculated by running the notebooks against the dataset in this repository. Descriptive associations do not demonstrate causation.
 
----
+## Business Problem
 
-## 🎯 Project Objectives
+Income analysis can help identify patterns across education and employment groups. This project asks:
 
-The main objectives of this project are:
+- How is income distributed in the available dataset?
+- How do observed income categories differ across age, education, occupation, and working hours?
+- How do several standard classifiers perform when predicting the supplied income category?
 
-* Understand the structure and characteristics of the dataset.
-* Clean missing, duplicate, and inconsistent data.
-* Analyze income distribution.
-* Study the relationship between income and education.
-* Analyze income differences across occupations and work classes.
-* Compare income groups by sex.
-* Examine working hours across income groups.
-* Explore age and education relationships.
-* Create meaningful visualizations to communicate insights.
-* Generate a professional PDF report containing the analysis.
+This is an educational analysis, not a compensation decision system or a claim about current populations.
 
----
+## Objectives
 
-## 📂 Dataset
+- Inspect and clean the available project dataset transparently.
+- Quantify missing values, exact duplicate records, and income-category proportions.
+- Create reproducible, readable charts from the actual data.
+- Compare Logistic Regression, Decision Tree, Random Forest, and Gradient Boosting on one stratified test split.
+- Document dataset provenance, limitations, and model evaluation criteria.
 
-The project uses the **UCI Adult Income Dataset**.
+## Dataset
 
-### Dataset Information
+- **Source:** [UCI Machine Learning Repository — Adult](https://archive.ics.uci.edu/dataset/2/adult)
+- **Project file:** [`data/clean_income_data.csv`](data/clean_income_data.csv)
+- **Input shape:** 48,842 rows × 15 columns, including the income target.
+- **Target categories:** `50K or Less` and `Above 50K`.
 
-* **Total records:** 48,842
-* **Original features:** 15
-* **Target variable:** Income
-* **Income categories:**
+The repository contains a preprocessed derivative, not untouched UCI source files. The original project notebook replaced `?` markers in work class, occupation, and native country with each column's mode before writing this CSV. The raw missing-value counts therefore cannot be reconstructed. See [`data/README.md`](data/README.md) for provenance and handling details. The original file was retained while being placed in the requested lowercase `data/` directory; a second byte-identical legacy copy remains under `src/`.
 
-  * `50K or Less`
-  * `Above 50K`
+## Technologies
 
-The dataset contains information related to:
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter Notebook, and Git/GitHub. ReportLab remains a dependency for the retained legacy PDF-generation script.
 
-* Age
-* Work Class
-* Education
-* Education Number
-* Marital Status
-* Occupation
-* Relationship
-* Race
-* Sex
-* Capital Gain
-* Capital Loss
-* Hours per Week
-* Native Country
-* Income
-
----
-
-## 🛠️ Technologies Used
-
-| Technology       | Purpose                             |
-| ---------------- | ----------------------------------- |
-| Python           | Programming and analysis            |
-| Pandas           | Data manipulation and cleaning      |
-| NumPy            | Numerical operations                |
-| Matplotlib       | Data visualization                  |
-| Seaborn          | Statistical visualization           |
-| Jupyter Notebook | Interactive analysis                |
-| ReportLab        | PDF report generation               |
-| Git & GitHub     | Version control and project sharing |
-
----
-
-## 🧹 Data Cleaning
-
-Several data-preparation steps were performed before analysis.
-
-### Main cleaning steps
-
-* Loaded and inspected the dataset.
-* Standardized column names.
-* Checked missing values.
-* Identified duplicate records.
-* Handled missing/unknown values represented by `?`.
-* Cleaned inconsistent income labels.
-* Converted relevant columns to appropriate data types.
-* Created a binary `high_income` variable for analysis.
-
-### Income transformation
-
-The income categories were standardized into:
+## Project Structure
 
 ```text
-50K or Less
-Above 50K
-```
-
-A `high_income` flag was also created to make income-group analysis easier.
-
----
-
-# 📈 Exploratory Data Analysis
-
-The project uses multiple visualizations to understand patterns in the dataset.
-
-## 1. Income Distribution
-
-Shows the number of individuals in each income group.
-
-**Purpose:** Understand the overall distribution of the target variable.
-
----
-
-## 2. Income by Education
-
-Examines how income groups vary across different education levels.
-
-**Purpose:** Understand the relationship between educational attainment and income category.
-
----
-
-## 3. Income by Occupation
-
-Compares income groups across different occupations.
-
-**Purpose:** Explore how income distribution varies between occupational categories.
-
----
-
-## 4. Income by Work Class
-
-Analyzes income groups across different work-class categories.
-
-**Purpose:** Examine differences in income distribution based on employment/work-class type.
-
----
-
-## 5. Income by Sex
-
-Compares income categories across sex groups.
-
-**Purpose:** Examine differences in the distribution of income categories.
-
----
-
-## 6. Hours Worked per Week
-
-Analyzes weekly working hours across income groups.
-
-**Purpose:** Understand how working hours are distributed between income categories.
-
----
-
-## 7. Age Distribution
-
-Examines the distribution of age within the dataset.
-
-**Purpose:** Understand the demographic structure of the population.
-
----
-
-## 8. Age vs Education
-
-Explores the relationship between age and education level.
-
-**Purpose:** Examine how educational attainment varies across different age groups.
-
----
-
-## 9. Education and Income Rate
-
-Analyzes the proportion of individuals above the income threshold across education categories.
-
-**Purpose:** Compare income rates across different levels of education.
-
----
-
-# 🔍 Key Findings
-
-The analysis provides several observations about the Adult Income dataset:
-
-* Income categories are not evenly distributed across the dataset.
-* Income distribution varies across education levels.
-* Different occupations show different income distributions.
-* Work class is associated with differences in income-group distribution.
-* Income categories differ across sex groups.
-* Weekly working hours vary between income groups.
-* Age and education show observable patterns that can be explored through visualization.
-* Education level provides useful information when analyzing income categories.
-
-> **Note:** These findings describe patterns in this dataset and should not be interpreted as proof that any single factor causes higher income.
-
----
-
-# 📊 Project Structure
-
-```text
-adult_income_eda_project/
-│
+Adult_Income_Project/
 ├── data/
-│   ├── adult.data
-│   └── adult.test
-│
+│   ├── README.md
+│   └── clean_income_data.csv
+├── notebooks/
+│   ├── adult_income_analysis.ipynb
+│   └── adult_income_classification.ipynb
+├── images/
+│   ├── income_distribution.png
+│   ├── education_vs_income.png
+│   ├── age_distribution.png
+│   ├── occupation_analysis.png
+│   └── confusion_matrix.png
 ├── reports/
-│   ├── charts/
-│   └── Adult_Income_EDA_Report.pdf
-│
-├── src/
-│   ├── Data Cleaning.ipynb
-│   ├── Data Analysis.ipynb
-│   └── build_pdf_report.py
-│
+│   ├── adult_income_results.md
+│   ├── model_comparison.csv
+│   ├── model_feature_importance.png
+│   ├── numeric_correlation.png
+│   ├── roc_curves.png
+│   ├── weekly_hours_by_income.png
+│   └── charts/                  # Original project charts retained
+├── src/                         # Original notebooks, script, and data copy retained
+├── .gitignore
 ├── README.md
-│
 └── requirements.txt
 ```
 
----
+## Data Cleaning Methodology
 
-# ▶️ How to Run the Project
+The notebooks apply the following steps to the checked-in CSV:
 
-## 1. Clone the repository
+1. Standardize column names to lowercase snake_case.
+2. Strip surrounding whitespace from text columns.
+3. Convert any observable literal `?` to a missing value.
+4. Normalize recognized income labels; fail explicitly if an unknown label is encountered.
+5. Remove exact duplicate rows and records with no target label.
+6. Preserve any remaining feature missingness in EDA; the classification pipelines impute features using training data only.
+
+The existing CSV already has zero nulls and no `?` markers. Because selected unknown values were mode-imputed in an earlier cleaning step, the current notebooks cannot recreate that source-level missingness.
+
+## Exploratory Data Analysis
+
+The analysis notebook covers the dataset overview, cleaning audit, missing and duplicate analysis, income distribution, age, education, occupation, working hours, numeric correlations, key findings, and conclusion.
+
+### Income Distribution
+
+![Income category counts](images/income_distribution.png)
+
+### Age Distribution
+
+![Age distribution by income category](images/age_distribution.png)
+
+### Education and Income
+
+![Above-$50K share by education](images/education_vs_income.png)
+
+### Occupation and Income
+
+![Above-$50K share by occupation](images/occupation_analysis.png)
+
+## Actual Project Findings
+
+After removing 53 exact duplicate records, **48,789 rows and 15 columns** remained. No rows were removed for a missing target, and no missing values remained in the cleaned project artifact.
+
+| Income category | Records | Percentage |
+| --- | ---: | ---: |
+| 50K or Less | 37,108 | 76.06% |
+| Above 50K | 11,681 | 23.94% |
+
+- Mean age was **36.88 years** for `50K or Less` and **44.28 years** for `Above 50K`.
+- Mean hours worked per week were **38.84** and **45.45**, respectively; the median was 40 hours for both categories.
+- `Prof-school` had the highest observed above-50K share among education categories (**73.98%**, n=834), followed by `Doctorate` (**72.56%**, n=594) and `Masters` (**54.93%**, n=2,656).
+- `Exec-managerial` had the highest observed occupation-group above-50K share (**47.78%**, n=6,082).
+
+These are unadjusted sample patterns, not causal findings. Smaller categories may have unstable rates. Additional calculated results are in [`reports/adult_income_results.md`](reports/adult_income_results.md).
+
+## Machine Learning Methodology
+
+The classification notebook:
+
+- Uses the 14 non-target columns as predictors and maps `Above 50K` to the positive class.
+- Removes exact duplicates before splitting to limit identical-row leakage.
+- Creates one **stratified 80/20 train-test split** with `random_state=42` and uses it for all models.
+- Uses a scikit-learn `Pipeline` and `ColumnTransformer`: median imputation and `StandardScaler` for numeric features; most-frequent imputation and `OneHotEncoder(handle_unknown="ignore")` for categorical features.
+- Fits preprocessing only on each model's training data.
+- Reports accuracy, precision, recall, F1, and ROC-AUC; creates a confusion matrix and ROC curves.
+- Selects the model with the highest holdout ROC-AUC, using F1 and recall as tie-breakers.
+
+### Model Comparison
+
+Positive-class metrics refer to `Above 50K`. This is a single holdout result, not cross-validation.
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gradient Boosting | 0.8702 | 0.7919 | 0.6207 | 0.6959 | **0.9238** |
+| Logistic Regression | 0.8521 | 0.7312 | 0.6045 | 0.6618 | 0.9069 |
+| Random Forest | 0.8551 | 0.7264 | 0.6331 | 0.6766 | 0.9053 |
+| Decision Tree | 0.8199 | 0.6214 | 0.6344 | 0.6278 | 0.7563 |
+
+Gradient Boosting ranked first by the stated ROC-AUC criterion on this test split. Its default-threshold confusion matrix is shown below; rows are actual categories and columns are predictions.
+
+![Gradient Boosting confusion matrix](images/confusion_matrix.png)
+
+See [`reports/model_comparison.csv`](reports/model_comparison.csv) for the full-precision values and [`reports/roc_curves.png`](reports/roc_curves.png) for the ROC comparison. The notebook also creates a feature-importance chart where the selected estimator supports it.
+
+## Installation
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
+git clone https://github.com/sahilvaidya150-png/Adult_Income_Project.git
+cd Adult_Income_Project
 
-## 2. Navigate to the project
-
-```bash
-cd adult_income_eda_project
-```
-
-## 3. Create a virtual environment
-
-```bash
 python -m venv .venv
 ```
 
-## 4. Activate the virtual environment
-
-### Windows PowerShell
+Activate the environment:
 
 ```powershell
+# Windows PowerShell
 .venv\Scripts\Activate.ps1
 ```
 
-## 5. Install dependencies
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## 6. Run the analysis
+## Run the Notebooks
 
-Open the notebooks inside the `src` folder:
-
-```text
-Data Cleaning.ipynb
-Data Analysis.ipynb
-```
-
-Run the notebook cells to reproduce the analysis.
-
-## 7. Generate the PDF report
+From the project root, launch either notebook:
 
 ```bash
-python src/build_pdf_report.py
+jupyter notebook notebooks/adult_income_analysis.ipynb
+jupyter notebook notebooks/adult_income_classification.ipynb
 ```
 
-The generated report will be saved inside:
+Run cells from top to bottom. The notebooks locate `data/clean_income_data.csv` relative to the project root and write charts to `images/` and `reports/`. No machine-specific absolute paths are required.
 
-```text
-reports/Adult_Income_EDA_Report.pdf
-```
+## Limitations and Future Improvements
 
----
+- The input is a historical, preprocessed dataset. Earlier mode imputation cannot be reversed, and results may not generalize to current populations.
+- Income is thresholded rather than continuous. EDA describes associations and cannot establish causation.
+- The model includes race and sex, which are sensitive attributes. Metrics alone do not measure fairness or determine whether a model is appropriate for individual decisions.
+- A single holdout split is not a robust estimate of deployment performance. Further work could use cross-validation, calibration, threshold/cost analysis, subgroup fairness audits, and external validation.
+- `fnlwgt` is retained as supplied; its role and treatment could be investigated in a dedicated modeling analysis.
 
-# 📄 PDF Report
+## Author
 
-A complete PDF report containing the project's analysis and visualizations is available in the `reports` folder.
+**Sahil Vaidya**
 
-**Report:** `Adult_Income_EDA_Report.pdf`
-
----
-
-# ⚠️ Limitations
-
-This project has several limitations:
-
-* The analysis is based on the available Adult Income dataset.
-* Dataset patterns do not establish causal relationships.
-* Some records contain missing or unknown values.
-* Income is represented using a threshold rather than an exact continuous salary.
-* The analysis is exploratory and does not represent a predictive machine-learning model.
-* Results may not generalize to populations outside the dataset.
-
----
-
-# 🚀 Future Improvements
-
-The project can be extended by:
-
-* Building machine-learning models to predict income categories.
-* Performing feature engineering.
-* Comparing multiple classification algorithms.
-* Applying cross-validation.
-* Evaluating models using precision, recall, F1-score, and ROC-AUC.
-* Building an interactive dashboard using Power BI or Streamlit.
-* Deploying
-
+- **GitHub:** [sahilvaidya150-png](https://github.com/sahilvaidya150-png)
+- **LinkedIn:** A profile URL was not available in the repository; add the author's public LinkedIn URL before publishing.
